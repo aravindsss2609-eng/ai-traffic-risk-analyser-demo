@@ -324,7 +324,6 @@
                     updateVal(key, units[key] || '');
                 }
             }
-            runPrediction();
         }
 
         async function runPrediction() {
@@ -507,9 +506,7 @@
             });
         }
 
-        window.onload = () => {
-            runPrediction();
-        };
+        // No automatic prediction on page load. Output appears only after the user runs the simulation.
     </script>
 </body>
 </html>

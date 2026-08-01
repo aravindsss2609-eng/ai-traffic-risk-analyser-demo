@@ -150,8 +150,8 @@ def generate_dataset(n_samples=60000):
 
 
 def train_and_save():
-    print("[INFO] Generating optimized 21-feature structured dataset (120,000 samples)...")
-    df = generate_dataset(n_samples=120000)
+    print("[INFO] Generating optimized 21-feature structured dataset (180,000 samples)...")
+    df = generate_dataset(n_samples=180000)
 
     feature_columns = [
         'traffic_density', 'rainfall_mm', 'bridge_age_years', 'road_material_quality',
@@ -183,15 +183,15 @@ def train_and_save():
 
     for col in target_columns:
         clf = HistGradientBoostingClassifier(
-            max_iter=220,
-            learning_rate=0.05,
-            max_depth=8,
-            max_leaf_nodes=40,
-            min_samples_leaf=20,
-            l2_regularization=0.1,
+            max_iter=280,
+            learning_rate=0.045,
+            max_depth=10,
+            max_leaf_nodes=64,
+            min_samples_leaf=16,
+            l2_regularization=0.2,
             early_stopping=True,
-            validation_fraction=0.15,
-            n_iter_no_change=15,
+            validation_fraction=0.20,
+            n_iter_no_change=25,
             random_state=42,
         )
         clf.fit(X_train_scaled, y_train[col])
