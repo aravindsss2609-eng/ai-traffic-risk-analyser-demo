@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOV.SEC - Fiscal Intelligence Command</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #090a0f;
+            --bg-secondary: #12151c;
+            --bg-card: #161a23;
+            --border-color: #262c3d;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --accent-blue: #3b82f6;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-primary); color: var(--text-main); min-height: 100vh; padding-bottom: 60px; }
+        header {
+            background-color: var(--bg-secondary); border-bottom: 1px solid var(--border-color);
+            padding: 16px 32px; display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .badge-gov {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white;
+            padding: 6px 12px; font-weight: 700; font-size: 0.85rem; border-radius: 6px;
+        }
+        .nav-links { display: flex; gap: 24px; align-items: center; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+        .container { max-width: 1400px; margin: 32px auto; padding: 0 24px; }
+        .hero-banner {
+            background: linear-gradient(145deg, var(--bg-secondary), var(--bg-card));
+            border: 1px solid var(--border-color); border-radius: 16px; padding: 32px;
+            margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+        }
+        .hero-title h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; color: #fff; }
+        .hero-title p { color: var(--text-muted); font-size: 0.95rem; max-width: 800px; line-height: 1.5; }
+        .target-badge {
+            background: rgba(59, 130, 246, 0.1); border: 1px solid var(--accent-blue);
+            padding: 12px 20px; border-radius: 10px; text-align: right;
+        }
+        .target-badge .label { font-size: 0.75rem; text-transform: uppercase; color: var(--accent-blue); font-weight: 600; }
+        .target-badge .val { font-size: 1.05rem; font-weight: 700; color: #fff; margin-top: 2px; }
+        .status-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+        .status-chip {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; color: var(--text-muted);
+        }
+        .status-chip strong { color: var(--text-main); }
+        .risk-bar-wrap { margin-top: 8px; }
+        .risk-bar { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+        .risk-bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+        .stats-overview { display: grid; grid-template-columns: 1fr 2fr; gap: 28px; margin-bottom: 28px; }
+        @media (max-width: 900px) { .stats-overview { grid-template-columns: 1fr; } }
+        .card {
+            background-color: var(--bg-secondary); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 24px;
+        }
+        .card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);
+        }
+        .card-title { font-size: 1.15rem; font-weight: 600; color: #fff; }
+        .pool-amount { font-size: 2.5rem; font-weight: 700; color: var(--accent-amber); margin: 12px 0; }
+        .pool-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 28px; }
+        @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+        .department-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .department-item:last-child { border-bottom: none; }
+        .dept-name { font-weight: 500; font-size: 0.95rem; color: #f1f5f9; }
+        .dept-cost { font-weight: 700; font-size: 1rem; color: #fff; }
+        .projection-card {
+            background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);
+            border-radius: 12px; padding: 20px; margin-bottom: 16px;
+        }
+        .projection-card.emergency { border-left: 4px solid var(--accent-rose); }
+        .projection-card.preventative { border-left: 4px solid var(--accent-emerald); }
+        .proj-label { font-size: 0.8rem; text-transform: uppercase; font-weight: 600; margin-bottom: 6px; }
+        .proj-amount { font-size: 1.5rem; font-weight: 700; color: #fff; }
+        .explanation-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 24px; margin-top: 28px;
+        }
+        .explanation-card h3 { font-size: 1.1rem; color: #fff; margin-bottom: 12px; }
+        .explanation-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 10px; }
+        .empty-state { text-align: center; padding: 48px 24px; color: var(--text-muted); }
+        .empty-state a { color: var(--accent-blue); }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo-area">
+        <span class="badge-gov">GOV.SEC</span>
+        <span style="font-weight: 600; font-size: 1.05rem;">Fiscal Intelligence Command</span>
+    </div>
+    <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/supply_chain">Supply Chain</a>
+        <a href="/financial_ledger" class="active">Financial Ledger</a>
+        <a href="/resources">Resources & Repairs</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="hero-banner">
+        <div class="hero-title">
+            <h1>Dynamic Financial Ledger & Budget Forecasting</h1>
+            <p>Automated fiscal allocation engine mapping multi-hazard risk probabilities directly to departmental budget shares, reserve pools, and emergency versus preventative repair cost projections. All figures are produced by the backend from the latest model inference.</p>
+        </div>
+        <div class="target-badge">
+            <div class="label">Target Infrastructure</div>
+            <div class="val" id="targetBridgeName">—</div>
+        </div>
+    </div>
+
+    <div class="status-bar" id="riskSummaryBar"></div>
+
+    <div class="stats-overview">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Total Allocated Fiscal Pool</div>
+            </div>
+            <div class="pool-amount" id="totalBudgetPool">₹0.00</div>
+            <p class="pool-desc">Scaled from live structural risk severity indices (app.py generate_financial_ledger).</p>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Strategic Expenditure Rationale</div>
+            </div>
+            <p class="pool-desc" id="strategyRationale" style="font-size: 1rem; color: #f1f5f9; line-height: 1.6;">
+                Awaiting prediction data…
+            </p>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Departmental Budget Shifting</div>
+                <span style="font-size: 0.8rem; color: var(--accent-blue); font-weight: 600;">Risk-Weighted Splits</span>
+            </div>
+            <div id="departmentalSharesList"></div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Cost Projections: Emergency vs Preventative</div>
+            </div>
+            <div class="projection-card emergency">
+                <div class="proj-label" style="color: var(--accent-rose);">Emergency Interventions</div>
+                <div class="proj-amount" id="emergencyCost">₹0.00</div>
+            </div>
+            <div class="projection-card preventative">
+                <div class="proj-label" style="color: var(--accent-emerald);">Preventative Maintenance</div>
+                <div class="proj-amount" id="preventativeCost">₹0.00</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="explanation-card">
+        <h3>Fiscal Allocation & Cost Projection Methodology</h3>
+        <p><strong>Dynamic Budget Scaling (from app.py):</strong> total_budget_inr = 3.5 M + (mean risk factor / 100) × 15 M. Higher average probability across the five risk targets increases the pool.</p>
+        <p><strong>Departmental Risk-Weighting:</strong> Funds are split proportional to each target’s probability (bridge → structural engineering, road → road maintenance, flood → flood defense, landslide → geotechnical, traffic → traffic control).</p>
+        <p><strong>Emergency vs Preventative:</strong> When mean risk &gt; 40 the system allocates 70 % to emergency repairs; otherwise 75 % goes to preventative maintenance.</p>
+    </div>
+</div>
+
+<script>
+function formatINR(amt) {
+    return '₹' + Number(amt).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function formatDeptName(key) {
+    return key.replace('_inr', '').split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
+
+function riskColor(pct) {
+    if (pct >= 60) return 'var(--accent-rose)';
+    if (pct >= 40) return 'var(--accent-amber)';
+    return 'var(--accent-emerald)';
+}
+
+/**
+ * Renders financial ledger produced by Flask generate_financial_ledger.
+ * No client-side static recomputation — empty state if prediction is missing.
+ */
+function renderLedger(data) {
+    if (!data || !data.financial_ledger) {
+        document.getElementById('targetBridgeName').innerText = 'No prediction yet';
+        document.getElementById('totalBudgetPool').innerText = '₹0.00';
+        document.getElementById('strategyRationale').innerHTML =
+            'Run a prediction on the <a href="/" style="color:var(--accent-blue)">Dashboard</a> first. The backend will compute the full ledger and store it for this page.';
+        document.getElementById('departmentalSharesList').innerHTML = '';
+        document.getElementById('emergencyCost').innerText = '₹0.00';
+        document.getElementById('preventativeCost').innerText = '₹0.00';
+        document.getElementById('riskSummaryBar').innerHTML = '';
+        return;
+    }
+
+    const bridgeName = data.bridge_name || data.payload?.bridge_name || 'Unspecified Bridge';
+    document.getElementById('targetBridgeName').innerText = bridgeName;
+
+    // Risk chips
+    const risks = data.risks || {};
+    const bar = document.getElementById('riskSummaryBar');
+    bar.innerHTML = '';
+    const labels = {
+        bridge_overload: 'Bridge',
+        road_deterioration: 'Road',
+        flood_impact: 'Flood',
+        landslide_risk: 'Landslide',
+        traffic_vulnerability: 'Traffic'
+    };
+    for (const [k, label] of Object.entries(labels)) {
+        const p = (risks[k] && typeof risks[k].probability === 'number') ? risks[k].probability : 0;
+        bar.innerHTML += `
+            <div class="status-chip">
+                <strong>${label}</strong> ${p.toFixed(1)}%
+                <div class="risk-bar-wrap"><div class="risk-bar"><div class="risk-bar-fill" style="width:${Math.min(100,p)}%;background:${riskColor(p)}"></div></div></div>
+            </div>`;
+    }
+
+    const ledger = data.financial_ledger;
+    document.getElementById('totalBudgetPool').innerText = formatINR(ledger.total_allocated_budget_inr || 0);
+
+    const sharesList = document.getElementById('departmentalSharesList');
+    sharesList.innerHTML = '';
+    const shares = ledger.departmental_shares || {};
+    for (const [key, val] of Object.entries(shares)) {
+        sharesList.innerHTML += `
+            <div class="department-item">
+                <span class="dept-name">${formatDeptName(key)}</span>
+                <span class="dept-cost">${formatINR(val)}</span>
+            </div>`;
+    }
+
+    const projections = ledger.cost_projections || {};
+    document.getElementById('emergencyCost').innerText = formatINR(projections.emergency_repairs_inr || 0);
+    document.getElementById('preventativeCost').innerText = formatINR(projections.preventative_maintenance_inr || 0);
+    document.getElementById('strategyRationale').innerText =
+        projections.strategy_rationale || 'Strategy derived from current risk factor.';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    (async () => {
+        try {
+            const resp = await fetch('/api/latest_prediction');
+            if (resp.ok) {
+                const json = await resp.json();
+                renderLedger(json);
+                try { localStorage.setItem('govsec_last_prediction', JSON.stringify(json)); } catch(e){}
+                return;
+            }
+        } catch (err) {
+            console.warn('Failed to fetch latest prediction:', err);
+        }
+
+        const raw = localStorage.getItem('govsec_last_prediction');
+        if (raw) {
+            try {
+                renderLedger(JSON.parse(raw));
+                return;
+            } catch (e) {
+                console.error('Failed to parse govsec_last_prediction', e);
+            }
+        }
+        renderLedger(null);
+    })();
+});
+</script>
+</body>
+</html>

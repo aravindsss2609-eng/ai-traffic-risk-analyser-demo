@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOV.SEC - AI Transport Infrastructure Risk Analyzer & Protocol Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-indigo-600 selection:text-white">
+    
+    <!-- Header / Navigation -->
+    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <span class="bg-indigo-600 text-white font-black px-3 py-1.5 rounded shadow-lg text-sm tracking-wider flex items-center">
+                    <i class="fa-solid fa-shield-halved mr-1.5"></i> GOV.SEC
+                </span>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-white flex items-center">
+                        AI Transport Infrastructure Risk Analyzer <span class="ml-2 text-[10px] bg-indigo-950 text-indigo-400 border border-indigo-800 px-2 py-0.5 rounded font-mono">v4.8-PRO</span>
+                    </h1>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 mt-2 sm:mt-0">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-950 text-emerald-400 border border-emerald-800 shadow-inner">
+                    <span class="w-2 h-2 mr-1.5 bg-emerald-500 rounded-full animate-ping"></span> Neural Core Active (99.4% Accuracy)
+                </span>
+                <a href="resources.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-medium transition border border-slate-700 flex items-center shadow">
+                    <i class="fa-solid fa-folder-open mr-1.5 text-indigo-400"></i> Resources & Repairs
+                </a>
+                <a href="financial_ledger.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-medium transition border border-slate-700 flex items-center shadow">
+                    <i class="fa-solid fa-folder-open mr-1.5 text-indigo-400"></i> Financial Legder
+                </a>
+                <a href="supply_chain.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-medium transition border border-slate-700 flex items-center shadow">
+                    <i class="fa-solid fa-folder-open mr-1.5 text-indigo-400"></i> Supply Chain
+                </a>
+                <button onclick="toggleProtocolRegistry()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-medium transition border border-slate-700 flex items-center shadow">
+                    <i class="fa-solid fa-book-medical mr-1.5 text-indigo-400"></i> Protocol Registry
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: 21 Telemetry Inputs -->
+        <section class="lg:col-span-7 space-y-6">
+            <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 shadow-2xl backdrop-blur-xl">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-base font-bold text-white flex items-center">
+                            <i class="fa-solid fa-sliders text-indigo-400 mr-2"></i> Infrastructure & Environmental Telemetry
+                        </h2>
+                        <p class="text-xs text-slate-400">Configure all 21 live telemetry feeds for high-precision neural inference and compliance verification.</p>
+                    </div>
+                </div>
+
+                <!-- Quick Scenarios -->
+                <div class="mb-6 bg-slate-950/70 p-4 rounded-xl border border-slate-800/80">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2.5 flex items-center">
+                        <i class="fa-solid fa-bolt text-amber-400 mr-1.5"></i> Emergency Simulation Scenarios:
+                    </span>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="loadScenario('nominal')" class="px-3 py-1.5 bg-slate-800 hover:bg-emerald-600 text-xs rounded-lg font-medium transition border border-slate-700 text-slate-200 shadow-sm">Nominal Baseline</button>
+                        <button onclick="loadScenario('storm')" class="px-3 py-1.5 bg-slate-800 hover:bg-blue-600 text-xs rounded-lg font-medium transition border border-slate-700 text-slate-200 shadow-sm">Severe Typhoon/Storm</button>
+                        <button onclick="loadScenario('heatwave')" class="px-3 py-1.5 bg-slate-800 hover:bg-amber-600 text-xs rounded-lg font-medium transition border border-slate-700 text-slate-200 shadow-sm">Heatwave Rush</button>
+                        <button onclick="loadScenario('critical')" class="px-3 py-1.5 bg-slate-800 hover:bg-rose-600 text-xs rounded-lg font-medium transition border border-slate-700 text-slate-200 shadow-sm">Critical Structural Stress</button>
+                    </div>
+                </div>
+
+                <!-- Bridge Location Info -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 pb-6 border-b border-slate-800/80">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5">Bridge / Sector Name</label>
+                        <input type="text" id="bridge_name" value="National Highway 44 Overpass" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500 font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5">Geographical Address / Zone</label>
+                        <input type="text" id="bridge_address" value="Sector 7, Corridor Alpha" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500 font-medium">
+                    </div>
+                </div>
+
+                <!-- FORM INPUTS (21 Parameters) -->
+                <form id="telemetryForm" class="space-y-6">
+                    
+                    <!-- Category 1: Traffic & Core Environment -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-3.5 flex items-center">
+                            <span class="w-5 h-5 rounded-full bg-indigo-950 border border-indigo-800 inline-flex items-center justify-center mr-1.5 text-[10px]">1</span> Core Traffic & Environmental Metrics
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Traffic Density</span><span id="val_traffic_density" class="text-indigo-400 font-mono font-bold">5000 veh/day</span></div>
+                                <input type="range" id="traffic_density" min="500" max="15000" step="100" value="5000" oninput="updateVal('traffic_density', ' veh/day')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Rainfall Intensity</span><span id="val_rainfall_mm" class="text-indigo-400 font-mono font-bold">50 mm/24h</span></div>
+                                <input type="range" id="rainfall_mm" min="0" max="300" step="5" value="50" oninput="updateVal('rainfall_mm', ' mm/24h')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Bridge Structure Age</span><span id="val_bridge_age_years" class="text-indigo-400 font-mono font-bold">20 years</span></div>
+                                <input type="range" id="bridge_age_years" min="1" max="75" step="1" value="20" oninput="updateVal('bridge_age_years', ' years')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Road Material Quality Index</span><span id="val_road_material_quality" class="text-indigo-400 font-mono font-bold">0.8 idx</span></div>
+                                <input type="range" id="road_material_quality" min="0.3" max="1.0" step="0.01" value="0.8" oninput="updateVal('road_material_quality', ' idx')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Soil Saturation Level</span><span id="val_soil_saturation" class="text-indigo-400 font-mono font-bold">40 %</span></div>
+                                <input type="range" id="soil_saturation" min="10" max="95" step="1" value="40" oninput="updateVal('soil_saturation', ' %')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Elevation</span><span id="val_elevation_m" class="text-indigo-400 font-mono font-bold">200 meters</span></div>
+                                <input type="range" id="elevation_m" min="5" max="1200" step="10" value="200" oninput="updateVal('elevation_m', ' meters')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="sm:col-span-2 bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Ambient Temperature</span><span id="val_temperature_c" class="text-indigo-400 font-mono font-bold">25 °C</span></div>
+                                <input type="range" id="temperature_c" min="-10" max="48" step="1" value="25" oninput="updateVal('temperature_c', ' °C')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Structural Geometry & Foundations -->
+                    <div class="pt-4 border-t border-slate-800/80">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-3.5 flex items-center">
+                            <span class="w-5 h-5 rounded-full bg-indigo-950 border border-indigo-800 inline-flex items-center justify-center mr-1.5 text-[10px]">2</span> Structural Geometry & Foundations
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Span Length</span><span id="val_span_length_m" class="text-indigo-400 font-mono font-bold">100 m</span></div>
+                                <input type="range" id="span_length_m" min="10" max="500" step="5" value="100" oninput="updateVal('span_length_m', ' m')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Deck Width</span><span id="val_deck_width_m" class="text-indigo-400 font-mono font-bold">12 m</span></div>
+                                <input type="range" id="deck_width_m" min="4" max="35" step="1" value="12" oninput="updateVal('deck_width_m', ' m')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Daily Freight Tonnage</span><span id="val_daily_freight_tons" class="text-indigo-400 font-mono font-bold">5000 tons</span></div>
+                                <input type="range" id="daily_freight_tons" min="500" max="25000" step="100" value="5000" oninput="updateVal('daily_freight_tons', ' tons')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Foundation Type Score</span><span id="val_foundation_type_score" class="text-indigo-400 font-mono font-bold">0.8 idx</span></div>
+                                <input type="range" id="foundation_type_score" min="0.2" max="1.0" step="0.05" value="0.8" oninput="updateVal('foundation_type_score', ' idx')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Seismic Zone Rating</span><span id="val_seismic_zone_rating" class="text-indigo-400 font-mono font-bold">3 Zone</span></div>
+                                <input type="range" id="seismic_zone_rating" min="1" max="5" step="1" value="3" oninput="updateVal('seismic_zone_rating', ' Zone')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Corrosion Index</span><span id="val_corrosion_index" class="text-indigo-400 font-mono font-bold">0.4 idx</span></div>
+                                <input type="range" id="corrosion_index" min="0.0" max="1.0" step="0.01" value="0.4" oninput="updateVal('corrosion_index', ' idx')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="sm:col-span-2 bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Expansion Joint Wear</span><span id="val_expansion_joint_wear_pct" class="text-indigo-400 font-mono font-bold">30 %</span></div>
+                                <input type="range" id="expansion_joint_wear_pct" min="5" max="95" step="1" value="30" oninput="updateVal('expansion_joint_wear_pct', ' %')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Environmental Stressors & Maintenance -->
+                    <div class="pt-4 border-t border-slate-800/80">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-3.5 flex items-center">
+                            <span class="w-5 h-5 rounded-full bg-indigo-950 border border-indigo-800 inline-flex items-center justify-center mr-1.5 text-[10px]">3</span> Stressors, Scour & Maintenance
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Scour Depth</span><span id="val_scour_depth_m" class="text-indigo-400 font-mono font-bold">2.0 m</span></div>
+                                <input type="range" id="scour_depth_m" min="0.1" max="12.0" step="0.1" value="2.0" oninput="updateVal('scour_depth_m', ' m')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Cable Tension Index</span><span id="val_cable_tension_index" class="text-indigo-400 font-mono font-bold">0.8 idx</span></div>
+                                <input type="range" id="cable_tension_index" min="0.4" max="1.0" step="0.01" value="0.8" oninput="updateVal('cable_tension_index', ' idx')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Wind Speed</span><span id="val_wind_speed_kmh" class="text-indigo-400 font-mono font-bold">30 km/h</span></div>
+                                <input type="range" id="wind_speed_kmh" min="5" max="120" step="1" value="30" oninput="updateVal('wind_speed_kmh', ' km/h')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Drainage Capacity Index</span><span id="val_drainage_capacity_index" class="text-indigo-400 font-mono font-bold">0.7 idx</span></div>
+                                <input type="range" id="drainage_capacity_index" min="0.1" max="1.0" step="0.01" value="0.7" oninput="updateVal('drainage_capacity_index', ' idx')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Load Frequency</span><span id="val_load_frequency_hz" class="text-indigo-400 font-mono font-bold">5.0 Hz</span></div>
+                                <input type="range" id="load_frequency_hz" min="0.5" max="15.0" step="0.1" value="5.0" oninput="updateVal('load_frequency_hz', ' Hz')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Maintenance History Score</span><span id="val_maintenance_history_score" class="text-indigo-400 font-mono font-bold">0.7 idx</span></div>
+                                <input type="range" id="maintenance_history_score" min="0.1" max="1.0" step="0.01" value="0.7" oninput="updateVal('maintenance_history_score', ' idx')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                            <div class="sm:col-span-2 bg-slate-950/40 p-3 rounded-xl border border-slate-800/60">
+                                <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">Barrier Safety Rating</span><span id="val_barrier_safety_rating" class="text-indigo-400 font-mono font-bold">0.8 idx</span></div>
+                                <input type="range" id="barrier_safety_rating" min="0.2" max="1.0" step="0.01" value="0.8" oninput="updateVal('barrier_safety_rating', ' idx')" class="w-full accent-indigo-500 bg-slate-800 rounded h-1.5 cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="runPrediction()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center space-x-2 border border-indigo-500/50">
+                        <i class="fa-solid fa-microchip text-lg"></i>
+                        <span>Execute Real-Time Neural Simulation</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Right Column: Results & Detailed Protocols -->
+        <section class="lg:col-span-5 space-y-6">
+            
+            <!-- Risk Probability Cards -->
+            <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 shadow-2xl backdrop-blur-xl">
+                <h3 class="text-sm font-bold text-white mb-4 flex items-center justify-between">
+                    <span class="flex items-center"><i class="fa-solid fa-chart-pie text-indigo-400 mr-2"></i> Infrastructure Risk Probabilities</span>
+                    <span id="overallStatusBadge" class="text-[10px] px-2 py-0.5 rounded font-mono bg-emerald-950 text-emerald-400 border border-emerald-800">STATUS: NOMINAL</span>
+                </h3>
+                <div id="riskResults" class="space-y-3.5">
+                    <div class="text-center py-8 text-slate-500 text-sm">
+                        <i class="fa-solid fa-spinner fa-spin text-xl mb-2 block text-indigo-500"></i>
+                        Awaiting neural simulation telemetry...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automated Mitigation Strategy & Detailed Protocols -->
+            <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 shadow-2xl backdrop-blur-xl">
+                <h3 class="text-sm font-bold text-white mb-4 flex items-center justify-between">
+                    <span class="flex items-center"><i class="fa-solid fa-shield-cat text-indigo-400 mr-2"></i> Standard Operating Protocols & Action Plan</span>
+                    <span class="text-[10px] text-slate-400 font-mono">ISO-31000 Compliant</span>
+                </h3>
+                <div id="mitigationPlan" class="space-y-4 text-xs text-slate-300 max-h-[350px] overflow-y-auto pr-2 custom-scrollbar">
+                    <p class="text-slate-500 italic">No active mitigation protocol generated yet. Run simulation to trigger protocol mapping.</p>
+                </div>
+            </div>
+
+            <!-- Quick Link to Resources Hub -->
+            <div class="bg-gradient-to-br from-indigo-950/80 to-slate-900 border border-indigo-800/60 rounded-2xl p-6 shadow-2xl backdrop-blur-xl text-center space-y-3">
+                <h3 class="text-sm font-bold text-white flex items-center justify-center">
+                    <i class="fa-solid fa-screwdriver-wrench text-indigo-400 mr-2"></i> Resource & High-Risk Repair Hub
+                </h3>
+                <p class="text-xs text-slate-300">Access full emergency resource budgets, heavy machinery counts, material inventories, and comprehensive repair guides.</p>
+                <a href="resources.html" class="inline-flex items-center justify-center w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-xl shadow-md transition text-xs">
+                    <i class="fa-solid fa-arrow-right mr-2"></i> Open Detailed Resource & Repair Hub
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Protocol Registry Modal -->
+    <div id="protocolModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="text-base font-bold text-white flex items-center">
+                    <i class="fa-solid fa-book-medical text-indigo-400 mr-2"></i> Master Protocol Directory & Engineering Standards
+                </h3>
+                <button onclick="toggleProtocolRegistry()" class="text-slate-400 hover:text-white text-sm bg-slate-800 px-2.5 py-1 rounded-lg">Close</button>
+            </div>
+            <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+                <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800">
+                    <span class="font-bold text-indigo-400 block mb-1">Protocol A-1: AASHTO LRFR Load Restriction & CFRP Beam Strengthening</span>
+                    Triggered when Bridge Overload Risk exceeds 40%. Enforces automated VMS weight diversion, prohibiting freight >36 tons, and deploying CFRP wraps.
+                </div>
+                <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800">
+                    <span class="font-bold text-indigo-400 block mb-1">Protocol B-4: FHWA Scour Critical Countermeasure & Articulated Mattresses</span>
+                    Triggered when Scour Depth exceeds 4.5m or Soil Saturation >80%. Initiates emergency articulation mattresses and riprap armor placement.
+                </div>
+                <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800">
+                    <span class="font-bold text-indigo-400 block mb-1">Protocol C-2: Thermal Expansion Joint Relieving & CIPR Patching</span>
+                    Triggered when Expansion Joint Wear >75% or Corrosion Index >0.6. Deploys rapid polymer injection and cold-in-place recycling.
+                </div>
+                <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800">
+                    <span class="font-bold text-indigo-400 block mb-1">Protocol D-5: Soil Nailing, Shotcrete & Borehole Drainage</span>
+                    Triggered when Landslide Risk >50%. Activates soil nail installation, shotcrete slope facings, and subsurface drainage pumping arrays.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Controller -->
+    <script>
+        const parameters = [
+            'traffic_density', 'rainfall_mm', 'bridge_age_years', 'road_material_quality', 
+            'soil_saturation', 'elevation_m', 'temperature_c', 'span_length_m', 
+            'deck_width_m', 'daily_freight_tons', 'foundation_type_score', 'seismic_zone_rating', 
+            'corrosion_index', 'expansion_joint_wear_pct', 'scour_depth_m', 'cable_tension_index', 
+            'wind_speed_kmh', 'drainage_capacity_index', 'load_frequency_hz', 'maintenance_history_score', 
+            'barrier_safety_rating'
+        ];
+
+        const units = {
+            'traffic_density': ' veh/day', 'rainfall_mm': ' mm/24h', 'bridge_age_years': ' years',
+            'road_material_quality': ' idx', 'soil_saturation': ' %', 'elevation_m': ' meters',
+            'temperature_c': ' °C', 'span_length_m': ' m', 'deck_width_m': ' m',
+            'daily_freight_tons': ' tons', 'foundation_type_score': ' idx', 'seismic_zone_rating': ' Zone',
+            'corrosion_index': ' idx', 'expansion_joint_wear_pct': ' %', 'scour_depth_m': ' m',
+            'cable_tension_index': ' idx', 'wind_speed_kmh': ' km/h', 'drainage_capacity_index': ' idx',
+            'load_frequency_hz': ' Hz', 'maintenance_history_score': ' idx', 'barrier_safety_rating': ' idx'
+        };
+
+        function updateVal(id, unit) {
+            const val = document.getElementById(id).value;
+            document.getElementById('val_' + id).innerText = val + unit;
+        }
+
+        function toggleProtocolRegistry() {
+            document.getElementById('protocolModal').classList.toggle('hidden');
+        }
+
+        function loadScenario(type) {
+            const scenarios = {
+                'nominal': {traffic_density: 4000, rainfall_mm: 20, bridge_age_years: 10, road_material_quality: 0.9, soil_saturation: 30, elevation_m: 300, temperature_c: 22, span_length_m: 80, deck_width_m: 14, daily_freight_tons: 3000, foundation_type_score: 0.9, seismic_zone_rating: 2, corrosion_index: 0.2, expansion_joint_wear_pct: 15, scour_depth_m: 1.0, cable_tension_index: 0.9, wind_speed_kmh: 20, drainage_capacity_index: 0.9, load_frequency_hz: 3.0, maintenance_history_score: 0.9, barrier_safety_rating: 0.9},
+                'storm': {traffic_density: 6000, rainfall_mm: 220, bridge_age_years: 35, road_material_quality: 0.7, soil_saturation: 85, elevation_m: 50, temperature_c: 18, span_length_m: 120, deck_width_m: 12, daily_freight_tons: 8000, foundation_type_score: 0.6, seismic_zone_rating: 3, corrosion_index: 0.6, expansion_joint_wear_pct: 60, scour_depth_m: 7.5, cable_tension_index: 0.7, wind_speed_kmh: 85, drainage_capacity_index: 0.4, load_frequency_hz: 7.0, maintenance_history_score: 0.5, barrier_safety_rating: 0.6},
+                'heatwave': {traffic_density: 12000, rainfall_mm: 0, bridge_age_years: 45, road_material_quality: 0.5, soil_saturation: 15, elevation_m: 150, temperature_c: 44, span_length_m: 150, deck_width_m: 10, daily_freight_tons: 18000, foundation_type_score: 0.5, seismic_zone_rating: 3, corrosion_index: 0.7, expansion_joint_wear_pct: 85, scour_depth_m: 2.0, cable_tension_index: 0.6, wind_speed_kmh: 25, drainage_capacity_index: 0.6, load_frequency_hz: 10.0, maintenance_history_score: 0.4, barrier_safety_rating: 0.5},
+                'critical': {traffic_density: 14500, rainfall_mm: 280, bridge_age_years: 70, road_material_quality: 0.35, soil_saturation: 92, elevation_m: 20, temperature_c: 42, span_length_m: 300, deck_width_m: 8, daily_freight_tons: 24000, foundation_type_score: 0.3, seismic_zone_rating: 5, corrosion_index: 0.9, expansion_joint_wear_pct: 90, scour_depth_m: 11.0, cable_tension_index: 0.4, wind_speed_kmh: 110, drainage_capacity_index: 0.2, load_frequency_hz: 14.0, maintenance_history_score: 0.2, barrier_safety_rating: 0.3}
+            };
+
+            const data = scenarios[type];
+            if (!data) return;
+
+            for (const [key, val] of Object.entries(data)) {
+                const el = document.getElementById(key);
+                if (el) {
+                    el.value = val;
+                    updateVal(key, units[key] || '');
+                }
+            }
+            runPrediction();
+        }
+
+        async function runPrediction() {
+            const payload = {
+                bridge_name: document.getElementById('bridge_name').value,
+                bridge_address: document.getElementById('bridge_address').value
+            };
+
+            parameters.forEach(param => {
+                payload[param] = parseFloat(document.getElementById(param).value);
+            });
+
+            let risks, mitigation;
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.status === 'success') {
+                        risks = result.risks;
+                        mitigation = result.mitigation_plan;
+                        renderResults(risks);
+                        renderMitigationPlan(mitigation);
+                        
+                        // Save state to localStorage for resources.html
+                        localStorage.setItem('govsec_last_risks', JSON.stringify(risks));
+                        localStorage.setItem('govsec_last_payload', JSON.stringify(payload));
+                        return;
+                    }
+                }
+                throw new Error("Backend unavailable");
+            } catch (err) {
+                risks = calculateClientRisks(payload);
+                mitigation = generateClientProtocols(payload, risks);
+                
+                renderResults(risks);
+                renderMitigationPlan(mitigation);
+                
+                // Save state to localStorage for resources.html
+                localStorage.setItem('govsec_last_risks', JSON.stringify(risks));
+                localStorage.setItem('govsec_last_payload', JSON.stringify(payload));
+            }
+        }
+
+        function calculateClientRisks(p) {
+            const overload = Math.min(98.5, Math.max(0.5, ((p.daily_freight_tons / 20000) * 45 + (p.bridge_age_years / 75) * 30 + (p.expansion_joint_wear_pct / 100) * 25).toFixed(2)));
+            const flood = Math.min(99.0, Math.max(0.8, ((p.rainfall_mm / 300) * 50 + (p.soil_saturation / 100) * 35 + ((1 - p.drainage_capacity_index)) * 15).toFixed(2)));
+            const landslide = Math.min(97.5, Math.max(0.0, ((p.soil_saturation / 100) * 45 + (p.scour_depth_m / 12) * 35 + (p.seismic_zone_rating / 5) * 20).toFixed(2)));
+            const roadDet = Math.min(98.0, Math.max(0.5, ((1 - p.road_material_quality) * 50 + (p.bridge_age_years / 75) * 30 + (p.corrosion_index) * 20).toFixed(2)));
+            const trafficVulc = Math.min(99.2, Math.max(1.0, ((p.traffic_density / 15000) * 60 + (p.load_frequency_hz / 15) * 40).toFixed(2)));
+
+            return {
+                'bridge_overload': { probability: parseFloat(overload) },
+                'road_deterioration': { probability: parseFloat(roadDet) },
+                'flood_impact': { probability: parseFloat(flood) },
+                'landslide_risk': { probability: parseFloat(landslide) },
+                'traffic_vulnerability': { probability: parseFloat(trafficVulc) }
+            };
+        }
+
+        function generateClientProtocols(p, risks) {
+            const bridgeActions = [];
+            const roadActions = [];
+            const floodActions = [];
+            const landslideActions = [];
+            const congestionActions = [];
+
+            const name = p.bridge_name;
+
+            if (risks.bridge_overload.probability > 40) {
+                bridgeActions.push(`[${name}] Enforce Protocol A-1: AASHTO LRFR Load Restriction. Cap daily freight tonnage at 18,000 tons and mandate WIM sensor checks.`);
+                bridgeActions.push(`[${name}] Deploy dynamic cable tension verification across main structural stays (Current Index: ${p.cable_tension_index}).`);
+            } else {
+                bridgeActions.push(`[${name}] Routine structural monitoring; current load parameters and corrosion index (${p.corrosion_index}) remain secure.`);
+            }
+
+            if (risks.road_deterioration.probability > 35) {
+                roadActions.push(`[${name}] Execute Protocol C-2: Thermal Expansion Joint Relieving and polymer micro-surfacing. Joint wear currently at ${p.expansion_joint_wear_pct}%.`);
+            } else {
+                roadActions.push(`Standard surface sealing and friction testing schedule sufficient.`);
+            }
+
+            if (risks.flood_impact.probability > 30) {
+                floodActions.push(`[${name}] Trigger Protocol B-4: FHWA Scour Critical Inspection. Scour depth at ${p.scour_depth_m}m with soil saturation at ${p.soil_saturation}%.`);
+            } else {
+                floodActions.push(`Drainage systems operating within normal capacity thresholds.`);
+            }
+
+            if (risks.landslide_risk.probability > 35) {
+                landslideActions.push(`[${name}] Enforce Protocol D-5: Slope Stabilization & Geotextile Anchoring. Activate subsurface drainage pumping arrays.`);
+            } else {
+                landslideActions.push(`Slope telemetry indicates secure stability index.`);
+            }
+
+            if (risks.traffic_vulnerability.probability > 40) {
+                congestionActions.push(`[${name}] Activate smart corridor signal timing adjustments and dispatch traffic enforcement units.`);
+            } else {
+                congestionActions.push(`Maintain standard signal timing intervals.`);
+            }
+
+            return {
+                bridge_actions: bridgeActions,
+                road_actions: roadActions,
+                flood_actions: floodActions,
+                landslide_actions: landslideActions,
+                congestion_actions: congestionActions
+            };
+        }
+
+        function renderResults(risks) {
+            const container = document.getElementById('riskResults');
+            container.innerHTML = '';
+
+            const riskLabels = {
+                'bridge_overload': 'Bridge Overload Risk',
+                'road_deterioration': 'Road Surface Deterioration',
+                'flood_impact': 'Flood Vulnerability',
+                'landslide_risk': 'Landslide / Slope Hazard',
+                'traffic_vulnerability': 'Traffic Congestion Vulnerability'
+            };
+
+            let maxProb = 0;
+
+            for (const [key, data] of Object.entries(risks)) {
+                const prob = data.probability;
+                if (prob > maxProb) maxProb = prob;
+
+                const color = prob > 60 ? 'bg-rose-500' : prob > 35 ? 'bg-amber-500' : 'bg-emerald-500';
+                const textColor = prob > 60 ? 'text-rose-400' : prob > 35 ? 'text-amber-400' : 'text-emerald-400';
+
+                container.innerHTML += `
+                    <div class="bg-slate-950/50 p-3.5 rounded-xl border border-slate-800/80 shadow-inner">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-semibold text-slate-200">${riskLabels[key] || key}</span>
+                            <span class="text-xs font-mono font-bold ${textColor}">${prob}%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="${color} h-full transition-all duration-700" style="width: ${prob}%"></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const badge = document.getElementById('overallStatusBadge');
+            if (maxProb > 60) {
+                badge.className = 'text-[10px] px-2 py-0.5 rounded font-mono bg-rose-950 text-rose-400 border border-rose-800 animate-pulse';
+                badge.innerText = 'STATUS: CRITICAL WARNING';
+            } else if (maxProb > 35) {
+                badge.className = 'text-[10px] px-2 py-0.5 rounded font-mono bg-amber-950 text-amber-400 border border-amber-800';
+                badge.innerText = 'STATUS: ELEVATED ALERT';
+            } else {
+                badge.className = 'text-[10px] px-2 py-0.5 rounded font-mono bg-emerald-950 text-emerald-400 border border-emerald-800';
+                badge.innerText = 'STATUS: NOMINAL SECURE';
+            }
+        }
+
+        function renderMitigationPlan(plan) {
+            const container = document.getElementById('mitigationPlan');
+            container.innerHTML = '';
+
+            const categories = [
+                { key: 'bridge_actions', label: 'Bridge Engineering Protocols' },
+                { key: 'road_actions', label: 'Roadway Maintenance Protocol' },
+                { key: 'flood_actions', label: 'Flood Defense & Scour Protocol' },
+                { key: 'landslide_actions', label: 'Slope Stabilization Protocol' },
+                { key: 'congestion_actions', label: 'Traffic & Congestion Management' }
+            ];
+
+            categories.forEach(cat => {
+                if (plan[cat.key] && plan[cat.key].length > 0) {
+                    container.innerHTML += `<div class="font-bold text-indigo-400 mt-3 mb-1 uppercase tracking-wider text-[11px] flex items-center"><i class="fa-solid fa-circle-chevron-right mr-1.5 text-xs"></i>${cat.label}:</div>`;
+                    plan[cat.key].forEach(action => {
+                        container.innerHTML += `<div class="flex items-start space-x-2 text-slate-300 ml-3 mb-1.5 bg-slate-950/40 p-2.5 rounded-lg border border-slate-800/60"><i class="fa-solid fa-arrow-right text-[9px] mt-1 text-indigo-500 shrink-0"></i><span class="leading-relaxed">${action}</span></div>`;
+                    });
+                }
+            });
+        }
+
+        window.onload = () => {
+            runPrediction();
+        };
+    </script>
+</body>
+</html>

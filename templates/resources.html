@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOV.SEC - Resource Allocator & Infrastructure Repair Protocol Hub [v5.1-ENTERPRISE]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid currentColor;
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen selection:bg-indigo-600 selection:text-white">
+    
+    <!-- Navigation Header -->
+    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur-md sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <span class="bg-indigo-600 text-white font-black px-3.5 py-1.5 rounded-lg shadow-lg text-sm tracking-wider flex items-center border border-indigo-500/30">
+                    <i class="fa-solid fa-shield-halved mr-2 text-indigo-200"></i> GOV.SEC
+                </span>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-white flex items-center">
+                        Resource & Repair Command Hub <span class="ml-2.5 text-[10px] bg-indigo-950 text-indigo-400 border border-indigo-800 px-2 py-0.5 rounded font-mono">v5.1-SECURE</span>
+                    </h1>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3 mt-2 sm:mt-0">
+                <span id="syncStatusBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-950 text-emerald-400 border border-emerald-800 shadow-inner">
+                    <span class="w-2 h-2 mr-1.5 bg-emerald-500 rounded-full animate-ping"></span> Telemetry Active
+                </span>
+                <button onclick="openGlobalDispatchModal()" class="bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-500 hover:to-red-600 text-white px-4 py-2 rounded-lg text-xs font-bold transition shadow-lg shadow-rose-950/50 flex items-center border border-rose-500/30">
+                    <i class="fa-solid fa-satellite-dish mr-2 animate-pulse"></i> Global Command Broadcast
+                </button>
+                <a href="index.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-medium transition border border-slate-700 flex items-center shadow">
+                    <i class="fa-solid fa-arrow-left mr-1.5 text-indigo-400"></i> Dashboard
+                </a>
+                 <a href="financial_ledger.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-medium transition border border-slate-700 flex items-center shadow">
+                    <i class="fa-solid fa-arrow-left mr-1.5 text-indigo-400"></i> Financial Ledger
+                </a>
+                 <a href="supply_chain.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-medium transition border border-slate-700 flex items-center shadow">
+                    <i class="fa-solid fa-arrow-left mr-1.5 text-indigo-400"></i> Supply Chain
+                </a>
+                 <a href="resources.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-lg text-xs font-medium transition border border-slate-700 flex items-center shadow">
+                    <i class="fa-solid fa-arrow-left mr-1.5 text-indigo-400"></i> Resources
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+        
+        <!-- Top Status Banner -->
+        <section class="bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-slate-800/80 rounded-2xl p-6 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div class="space-y-1">
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs font-mono uppercase tracking-widest text-indigo-400">Active Infrastructure Asset</span>
+                    <span id="activeSecId" class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded font-mono border border-slate-700">SEC-ID: #STR-8849-AL</span>
+                </div>
+                <h2 id="activeBridgeName" class="text-2xl font-extrabold text-white tracking-tight">National Highway 44 Overpass (Sector Alpha)</h2>
+                <p id="activeRiskSummary" class="text-xs text-slate-400">Analyzing real-time structural telemetry to deploy targeted high-risk repair protocols and material logistics.</p>
+            </div>
+            <div class="flex items-center space-x-4 bg-slate-950/90 p-4 rounded-xl border border-slate-800/80 shadow-inner">
+                <div>
+                    <span class="text-[10px] text-slate-400 block uppercase font-medium tracking-wider">Calculated Risk State</span>
+                    <span id="headerRiskBadge" class="text-sm font-bold font-mono text-emerald-400">NOMINAL SECURE (14.2% Max)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid Layout: Resource Summary & Advanced Repair Protocols -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Column: Detailed Resource Allocations & Inventory -->
+            <div class="lg:col-span-4 space-y-6">
+                
+                <!-- Financial & Machinery Breakdown -->
+                <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 shadow-2xl backdrop-blur-xl space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-sm font-bold text-white flex items-center">
+                            <i class="fa-solid fa-calculator text-indigo-400 mr-2"></i> Resource & Budget Allocation
+                        </h3>
+                        <span class="text-[10px] text-slate-400 font-mono">Audited: Real-Time</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80 shadow-sm">
+                            <span class="text-[10px] text-slate-400 block uppercase font-medium mb-1">Total Estimated Budget</span>
+                            <span id="allocBudget" class="text-lg font-extrabold text-emerald-400 font-mono">₹450,000</span>
+                        </div>
+                        <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80 shadow-sm">
+                            <span class="text-[10px] text-slate-400 block uppercase font-medium mb-1">Heavy Machinery Units</span>
+                            <span id="allocMachinery" class="text-lg font-extrabold text-indigo-400 font-mono">2 Units</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <span class="text-xs font-bold text-slate-300 uppercase tracking-wider block">Required Materials & Equipment Inventory:</span>
+                        <div id="materialInventoryList" class="space-y-2.5 text-xs">
+                            <!-- Populated dynamically via script -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Priority Execution Queue -->
+                <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 shadow-2xl backdrop-blur-xl space-y-4">
+                    <h3 class="text-sm font-bold text-white flex items-center">
+                        <i class="fa-solid fa-list-check text-indigo-400 mr-2"></i> Priority Task Execution Queue
+                    </h3>
+                    <div id="priorityQueueList" class="space-y-2.5 text-xs">
+                        <!-- Populated dynamically via script -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Comprehensive Team-Specific Repair Protocols & Detailed Explanations -->
+            <div class="lg:col-span-8 space-y-6">
+                
+                <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 shadow-2xl backdrop-blur-xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h3 class="text-sm font-bold text-white flex items-center">
+                                <i class="fa-solid fa-helmet-safety text-indigo-400 mr-2"></i> Specialized Engineering Team Protocols & Detailed Directives
+                            </h3>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Granular protocol guidelines mapped directly to real-time telemetry inputs and multi-departmental field deployment.</p>
+                        </div>
+                        <span class="text-[10px] bg-indigo-950 text-indigo-400 border border-indigo-800 px-2.5 py-1 rounded font-mono hidden sm:inline-block">ISO-31000 / FHWA Standards</span>
+                    </div>
+
+                    <!-- Dynamic Container for Team-Specific Cards -->
+                    <div id="comprehensiveProtocolsContainer" class="space-y-6">
+                        <!-- Populated dynamically based on active risk level -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Secure Team Dispatch Modal Overlay -->
+    <div id="dispatchModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md hidden transition-all duration-300">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-6 relative mx-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-950/80 border border-indigo-800 flex items-center justify-center text-indigo-400 shadow-inner relative">
+                        <i id="modalTeamIcon" class="fa-solid fa-tower-broadcast text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 id="modalTitle" class="text-sm font-bold text-white">Targeted Team Dispatch</h3>
+                        <span id="modalSubtitle" class="text-[10px] text-slate-400 font-mono">Secure Gateway Broadcast (SMS & SMTP)</span>
+                    </div>
+                </div>
+                <button onclick="closeDispatchModal()" class="text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="dispatchForm" onsubmit="submitDispatch(event)" class="space-y-4">
+                <input type="hidden" id="dispatchTeamId" value="">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5">Team Lead Phone Number</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500"><i class="fa-solid fa-phone text-xs"></i></span>
+                            <input type="tel" id="dispatchPhone" required placeholder="+91 98765 43210" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 pl-9 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 font-mono">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5">Command Email Address</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500"><i class="fa-solid fa-envelope text-xs"></i></span>
+                            <input type="email" id="dispatchEmail" required placeholder="lead@gov.sec.infra" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 pl-9 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 font-mono">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800/80 text-[11px] text-slate-400 space-y-1.5">
+                    <div class="flex justify-between"><span>Target Infrastructure Asset:</span> <span id="modalTargetAsset" class="text-slate-200 font-mono">NH-44 Overpass</span></div>
+                    <div class="flex justify-between"><span>Assigned Team Domain:</span> <span id="modalTargetTeamName" class="text-indigo-400 font-mono">Structural Engineering Unit</span></div>
+                    <div class="flex justify-between"><span>Allocated Department Budget:</span> <span id="modalTargetBudget" class="text-emerald-400 font-mono">₹450,000</span></div>
+                    <div class="flex justify-between"><span>Trigger Metric / Risk Probability:</span> <span id="modalTargetRisk" class="text-amber-400 font-mono">Nominal Secure</span></div>
+                </div>
+
+                <div class="flex space-x-3 pt-2">
+                    <button type="button" onclick="closeDispatchModal()" class="w-1/2 bg-slate-800 hover:bg-slate-700 text-slate-300 py-2.5 rounded-xl text-xs font-medium transition border border-slate-700">Cancel</button>
+                    <button type="submit" id="dispatchSubmitBtn" class="w-1/2 bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 rounded-xl text-xs font-bold transition shadow-lg shadow-indigo-950/50 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                        <span>Transmit Team Directive</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success State -->
+            <div id="dispatchSuccessState" class="hidden text-center space-y-4 py-4">
+                <div class="w-12 h-12 bg-emerald-950 border border-emerald-800 rounded-full flex items-center justify-center text-emerald-400 mx-auto shadow-lg relative">
+                    <i class="fa-solid fa-check text-lg"></i>
+                </div>
+                <div class="space-y-1">
+                    <h4 class="text-sm font-bold text-white">Department Dispatch Broadcast Successful</h4>
+                    <p class="text-xs text-slate-400">Targeted deployment credentials, technical protocol attachments, and task execution orders have been securely dispatched via SMTP & SMS.</p>
+                </div>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-[10px] font-mono text-slate-400 space-y-1 text-left">
+                    <div><strong>Dispatched Team:</strong> <span id="successTeamName" class="text-indigo-300"></span></div>
+                    <div><strong>SMS Recipient:</strong> <span id="successPhone" class="text-slate-200"></span></div>
+                    <div><strong>Email Recipient:</strong> <span id="successEmail" class="text-slate-200"></span></div>
+                    <div><strong>Email Status:</strong> <span id="successEmailStatus" class="text-emerald-400">—</span></div>
+                    <div><strong>SMS Status:</strong> <span id="successSmsStatus" class="text-emerald-400">—</span></div>
+                    <div><strong>Secure Audit Hash:</strong> <span id="successAuditHash" class="text-indigo-400">#TEAM-DISP-2026-9948X</span></div>
+                </div>
+                <button onclick="closeDispatchModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 py-2.5 rounded-xl text-xs font-medium transition border border-slate-700">Close Window</button>
+            </div>
+
+            <!-- Error State -->
+            <div id="dispatchErrorState" class="hidden text-center space-y-4 py-4">
+                <div class="w-12 h-12 bg-rose-950 border border-rose-800 rounded-full flex items-center justify-center text-rose-400 mx-auto shadow-lg">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <div class="space-y-1">
+                    <h4 class="text-sm font-bold text-white">Dispatch Transmission Failed</h4>
+                    <p id="dispatchErrorMessage" class="text-xs text-slate-400">Unable to reach the command gateway. Check backend SMTP/Twilio credentials.</p>
+                </div>
+                <button onclick="retryDispatchForm()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 rounded-xl text-xs font-bold transition">Retry Transmission</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[60] hidden transform transition-all duration-300">
+        <div class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 shadow-2xl flex items-center space-x-3 max-w-sm">
+            <div id="toastIcon" class="w-8 h-8 rounded-full flex items-center justify-center text-sm"></div>
+            <div>
+                <p id="toastTitle" class="text-xs font-bold text-white"></p>
+                <p id="toastMsg" class="text-[10px] text-slate-400"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Controller -->
+    <script>
+        let currentPayload = null;
+        let currentRisks = null;
+        let currentMaxRisk = 0;
+        let currentBudget = 0;
+        let lastDispatchPayload = null;
+
+        // Prefer same-origin or localhost backend
+        const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+            ? 'http://localhost:5000'
+            : '';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initializeResourceHub();
+        });
+
+        async function initializeResourceHub() {
+            try {
+                const savedPayload = localStorage.getItem('govsec_last_payload');
+                const requestBody = savedPayload ? JSON.parse(savedPayload) : {
+                    bridge_name: "National Highway 44 Overpass",
+                    bridge_address: "Sector 7, Corridor Alpha",
+                    daily_freight_tons: 5000,
+                    expansion_joint_wear_pct: 30,
+                    scour_depth_m: 2.0,
+                    soil_saturation: 40,
+                    corrosion_index: 0.4
+                };
+
+                const response = await fetch(`${API_BASE}/api/predict`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    currentRisks = data.risks;
+                    currentPayload = data.payload || requestBody;
+                    // Prefer backend resource allocation numbers when available
+                    if (data.resource_allocation) {
+                        window._backendAlloc = data.resource_allocation;
+                    }
+                } else {
+                    throw new Error('Backend response not OK');
+                }
+            } catch (err) {
+                const savedRisks = localStorage.getItem('govsec_last_risks');
+                const savedPayload = localStorage.getItem('govsec_last_payload');
+
+                currentRisks = savedRisks ? JSON.parse(savedRisks) : {
+                    'bridge_overload': { probability: 15.0 },
+                    'road_deterioration': { probability: 20.0 },
+                    'flood_impact': { probability: 12.0 },
+                    'landslide_risk': { probability: 8.0 },
+                    'traffic_vulnerability': { probability: 18.0 }
+                };
+
+                currentPayload = savedPayload ? JSON.parse(savedPayload) : {
+                    bridge_name: "National Highway 44 Overpass",
+                    bridge_address: "Sector 7, Corridor Alpha",
+                    daily_freight_tons: 5000,
+                    expansion_joint_wear_pct: 30,
+                    scour_depth_m: 2.0,
+                    soil_saturation: 40,
+                    corrosion_index: 0.4
+                };
+
+                document.getElementById('syncStatusBadge').className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-950 text-amber-400 border border-amber-800 shadow-inner";
+                document.getElementById('syncStatusBadge').innerHTML = '<span class="w-2 h-2 mr-1.5 bg-amber-500 rounded-full"></span> Local Storage Synced';
+            }
+
+            renderDashboard(currentPayload, currentRisks);
+        }
+
+        function renderDashboard(payload, risks) {
+            currentPayload = payload;
+            currentRisks = risks;
+
+            document.getElementById('activeBridgeName').innerText = `${payload.bridge_name} (${payload.bridge_address || ''})`;
+
+            currentMaxRisk = Math.max(
+                risks.bridge_overload?.probability || 0,
+                risks.road_deterioration?.probability || 0,
+                risks.flood_impact?.probability || 0,
+                risks.landslide_risk?.probability || 0,
+                risks.traffic_vulnerability?.probability || 0
+            );
+
+            const badge = document.getElementById('headerRiskBadge');
+            if (currentMaxRisk > 60) {
+                badge.className = 'text-sm font-bold font-mono text-rose-400 animate-pulse';
+                badge.innerText = `CRITICAL RISK (${currentMaxRisk}% Max)`;
+                document.getElementById('activeRiskSummary').innerText = `CRITICAL ALERT: Severe infrastructure vulnerability detected. Immediate high-risk engineering remediation required across all sectors.`;
+            } else if (currentMaxRisk > 35) {
+                badge.className = 'text-sm font-bold font-mono text-amber-400';
+                badge.innerText = `ELEVATED RISK (${currentMaxRisk}% Max)`;
+                document.getElementById('activeRiskSummary').innerText = `Elevated stress indicators detected across structural bearings and environmental sensors. Preventive maintenance protocols active.`;
+            } else {
+                badge.className = 'text-sm font-bold font-mono text-emerald-400';
+                badge.innerText = `NOMINAL SECURE (${currentMaxRisk}% Max)`;
+                document.getElementById('activeRiskSummary').innerText = `All structural telemetry and environmental indexes operating within safe compliance thresholds.`;
+            }
+
+            // Prefer backend allocation if present
+            if (window._backendAlloc && window._backendAlloc.estimated_budget_inr) {
+                currentBudget = Math.round(window._backendAlloc.estimated_budget_inr);
+                document.getElementById('allocBudget').innerText = `₹${currentBudget.toLocaleString('en-IN')}`;
+                document.getElementById('allocMachinery').innerText = `${window._backendAlloc.heavy_machinery_units || 2} Units`;
+            } else {
+                currentBudget = Math.round(200000 + (currentMaxRisk / 100) * 5500000);
+                let machineryUnits = currentMaxRisk > 60 ? 8 : currentMaxRisk > 35 ? 4 : 2;
+                document.getElementById('allocBudget').innerText = `₹${currentBudget.toLocaleString('en-IN')}`;
+                document.getElementById('allocMachinery').innerText = `${machineryUnits} Units`;
+            }
+
+            // Render Inventory (kept fully detailed)
+            const inventoryContainer = document.getElementById('materialInventoryList');
+            inventoryContainer.innerHTML = '';
+
+            let inventoryItems = [
+                { name: 'High-Strength Polymer Injection Kits', qty: `${Math.round(10 + currentMaxRisk * 0.5)} Units` },
+                { name: 'Articulated Riprap Armor Stones', qty: `${Math.round(30 + currentMaxRisk * 1.5)} Tons` },
+                { name: 'Geotextile Drainage Blankets', qty: `${Math.round(200 + currentMaxRisk * 8)} m²` },
+                { name: 'Carbon Fiber Reinforced Polymer (CFRP) Wraps', qty: `${Math.round(currentMaxRisk > 40 ? 25 : 5)} Rolls` },
+                { name: 'Emergency Steel Shoring Towers', qty: `${Math.round(currentMaxRisk > 60 ? 6 : 0)} Units` }
+            ];
+
+            // Enrich with backend tonnages when available
+            if (window._backendAlloc) {
+                if (window._backendAlloc.asphalt_tonnage != null) {
+                    inventoryItems.push({ name: 'Polymer-Modified Asphalt', qty: `${window._backendAlloc.asphalt_tonnage} Tons` });
+                }
+                if (window._backendAlloc.concrete_tonnage != null) {
+                    inventoryItems.push({ name: 'High-Performance Concrete', qty: `${window._backendAlloc.concrete_tonnage} Tons` });
+                }
+            }
+
+            inventoryItems.forEach(item => {
+                inventoryContainer.innerHTML += `
+                    <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800/80 flex justify-between items-center shadow-sm">
+                        <span class="text-slate-300 font-medium">${item.name}</span>
+                        <span class="text-indigo-400 font-mono font-bold">${item.qty}</span>
+                    </div>
+                `;
+            });
+
+            // Render Priority Tasks – prefer backend priority_queue when present
+            const queueContainer = document.getElementById('priorityQueueList');
+            queueContainer.innerHTML = '';
+
+            let tasks = [];
+            if (window._backendAlloc && Array.isArray(window._backendAlloc.priority_queue) && window._backendAlloc.priority_queue.length) {
+                tasks = window._backendAlloc.priority_queue.map(t => ({
+                    task: t.task,
+                    cost: t.cost,
+                    category: t.category || 'Routine'
+                }));
+            } else {
+                tasks = [
+                    { task: `[${payload.bridge_name}] Pier Scour & Foundation Sounding`, cost: `₹${Math.round(currentBudget * 0.32).toLocaleString('en-IN')}`, category: 'Urgent' },
+                    { task: `Polymer Joint Sealing & Thermal Expansion Relieving`, cost: `₹${Math.round(currentBudget * 0.26).toLocaleString('en-IN')}`, category: 'Scheduled' },
+                    { task: `Dynamic Load Diversion & WIM Sensor Calibration`, cost: `₹${Math.round(currentBudget * 0.22).toLocaleString('en-IN')}`, category: 'Scheduled' },
+                    { task: `Subsurface Drainage Pumping & Geotextile Anchoring`, cost: `₹${Math.round(currentBudget * 0.20).toLocaleString('en-IN')}`, category: 'Routine' }
+                ];
+            }
+
+            tasks.forEach(t => {
+                const catColor = (t.category || '').toLowerCase() === 'urgent' ? 'text-rose-400' : (t.category || '').toLowerCase() === 'scheduled' ? 'text-amber-400' : 'text-emerald-400';
+                queueContainer.innerHTML += `
+                    <div class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800/80 flex justify-between items-center shadow-sm gap-2">
+                        <div class="min-w-0">
+                            <span class="text-slate-300 font-medium block truncate">${t.task}</span>
+                            <span class="text-[9px] ${catColor} font-mono uppercase">${t.category || 'Routine'}</span>
+                        </div>
+                        <span class="text-amber-400 font-mono font-bold whitespace-nowrap">${t.cost}</span>
+                    </div>
+                `;
+            });
+
+            // Render Detailed Team-Specific Protocol Cards (UNCHANGED detailed content)
+            const protocolContainer = document.getElementById('comprehensiveProtocolsContainer');
+            protocolContainer.innerHTML = '';
+
+            const overloadProb = risks.bridge_overload?.probability || 0;
+            const roadProb = risks.road_deterioration?.probability || 0;
+            const floodProb = risks.flood_impact?.probability || 0;
+            const landslideProb = risks.landslide_risk?.probability || 0;
+
+            let teams = [
+                {
+                    id: "structural",
+                    name: "Structural Engineering & Load Response Unit",
+                    iconClass: "fa-bridge",
+                    prob: overloadProb,
+                    budgetShare: `₹${Math.round(currentBudget * 0.30).toLocaleString('en-IN')}`,
+                    code: overloadProb > 35 ? "Protocol A-1: AASHTO LRFR Load Restriction & CFRP Beam Strengthening" : "Protocol A-0: Standard Structural Bearing Inspection",
+                    description: overloadProb > 35 
+                        ? `Bridge Overload Risk is currently elevated at ${overloadProb}%. Immediate engineering intervention is mandatory to prevent elastic limit degradation of primary steel girders and concrete abutments. The assigned structural response team must enforce a strict 36-ton freight cap via automated Variable Message Sign (VMS) diversion grids. Furthermore, field technicians are required to apply multi-axial Carbon Fiber Reinforced Polymer (CFRP) wraps to high-stress tension flanges and deploy temporary hydraulic shoring towers if vibration frequencies exceed 8 Hz during peak freight operations.`
+                        : `Bridge load parameters are operating within nominal baseline tolerances. The structural engineering unit will maintain standard operational cadence by conducting monthly acoustic emission monitoring on primary girder welds, verifying expansion joint thermal clearance gaps, and inspecting elastomeric bearing pads for signs of premature splitting or shear distortion.`
+                },
+                {
+                    id: "pavement",
+                    name: "Pavement & Surface Restoration Team",
+                    iconClass: "fa-road",
+                    prob: roadProb,
+                    budgetShare: `₹${Math.round(currentBudget * 0.25).toLocaleString('en-IN')}`,
+                    code: roadProb > 35 ? "Protocol C-2: Cold-In-Place Recycling (CIPR) & Polymer Concrete Patching" : "Protocol C-0: Routine Surface Sealing & Friction Profiling",
+                    description: roadProb > 35
+                        ? `Road Deterioration Risk is recorded at ${roadProb}% with a critical corrosion index of ${payload.corrosion_index}. The pavement restoration crew must immediately execute milling operations on distressed wearing courses to eliminate deep rutting and surface scaling. Rapid-setting polymer concrete is to be injected into micro-cracking networks, followed by Full-Depth Reclamation (FDR) on high-traffic transitional lanes to restore surface friction numbers above AASHTO skid threshold requirements.`
+                        : `Pavement material quality index remains stable and structurally sound. Routine operations require quarterly skid resistance profiling using ASTM E1859 laser texture scanners and preventative crack sealing using rubberized asphalt emulsions to prevent moisture infiltration into sub-base layers.`
+                },
+                {
+                    id: "hydrological",
+                    name: "Hydrological & Scour Mitigation Division",
+                    iconClass: "fa-water",
+                    prob: floodProb,
+                    budgetShare: `₹${Math.round(currentBudget * 0.25).toLocaleString('en-IN')}`,
+                    code: floodProb > 30 ? "Protocol B-4: FHWA Scour Critical Countermeasure & Articulated Mattresses" : "Protocol B-0: Culvert Clearing & Drainage Maintenance",
+                    description: floodProb > 30
+                        ? `Flood and Scour Vulnerability is elevated at ${floodProb}% with an active riverbed scour depth measured at ${payload.scour_depth_m} meters. The hydrological response team must mobilize heavy machinery to deploy articulated concrete block mattresses around vulnerable pier footings. Dump Class-III riprap armor stones along upstream embankments and commission permanent underwater sonar sensors configured with 10-minute automated telemetry polling intervals.`
+                        : `Stormwater drainage capacity is operating adequately. Routine protocol dictates bi-annual sediment and debris removal from stormwater catch basins, clearing of upstream culvert barrels, and visual inspection of channel lining integrity prior to seasonal precipitation increases.`
+                },
+                {
+                    id: "geotechnical",
+                    name: "Geotechnical & Slope Stability Division",
+                    iconClass: "fa-mountain",
+                    prob: landslideProb,
+                    budgetShare: `₹${Math.round(currentBudget * 0.20).toLocaleString('en-IN')}`,
+                    code: landslideProb > 30 ? "Protocol D-5: Soil Nailing, Shotcrete & Deep Borehole Drainage" : "Protocol D-0: Slope Vegetation & Inclinometer Monitoring",
+                    description: landslideProb > 30
+                        ? `Landslide Risk is currently evaluated at ${landslideProb}% alongside a soil saturation index of ${payload.soil_saturation}%. The geotechnical team must immediately drill and install high-tensile steel soil nails across unstable embankment prisms. Apply pneumatically projected shotcrete slope facings to prevent surface erosion and activate horizontal drainage boreholes to relieve hydrostatic pore water pressure within the slip plane.`
+                        : `Embankment and slope stability indexes are fully secure. Maintenance operations will focus on preserving root-dense vegetative ground cover, clearing side-ditch outfalls, and tracking weekly displacement measurements via automated laser inclinometers.`
+                }
+            ];
+
+            teams.forEach(team => {
+                const isHighRisk = team.prob > 30;
+                const statusColor = isHighRisk ? 'text-amber-400 bg-amber-950/40 border-amber-800/60' : 'text-emerald-400 bg-emerald-950/40 border-emerald-800/60';
+                const statusText = isHighRisk ? `Active Alert (${team.prob}% Risk)` : `Nominal Status (${team.prob}% Risk)`;
+
+                protocolContainer.innerHTML += `
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-800/80 shadow-md space-y-4 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-2 h-full ${isHighRisk ? 'bg-amber-500' : 'bg-emerald-500'}"></div>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                            <div class="flex items-center space-x-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-indigo-400">
+                                    <i class="fa-solid ${team.iconClass}"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">${team.name}</h4>
+                                    <span class="text-[10px] text-slate-400 font-mono">Allocated Budget Share: <strong class="text-emerald-400">${team.budgetShare}</strong></span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-[10px] font-mono px-2.5 py-1 rounded-full border ${statusColor}">${statusText}</span>
+                                <button onclick="openTeamDispatchModal('${team.id}', '${team.name.replace(/'/g, "\\'")}', '${team.code.replace(/'/g, "\\'")}', '${team.budgetShare}', '${team.prob}%')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow flex items-center space-x-1.5 border border-indigo-500/30">
+                                    <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                                    <span>Dispatch Team</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5 pt-2 border-t border-slate-900">
+                            <span class="text-xs font-bold text-indigo-400 block flex items-center">
+                                <i class="fa-solid fa-shield-halved mr-1.5"></i>${team.code}
+                            </span>
+                            <p class="text-xs text-slate-300 leading-relaxed text-justify">${team.description}</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Global and Targeted Dispatch Modal Functions
+        function openGlobalDispatchModal() {
+            openTeamDispatchModal(
+                'global', 
+                'Multi-Departmental Command Unit', 
+                'Comprehensive National Highway Emergency Protocol', 
+                `₹${currentBudget.toLocaleString('en-IN')}`, 
+                `${currentMaxRisk}% Max Risk`
+            );
+        }
+
+        function openTeamDispatchModal(teamId, teamName, protocolCode, budgetShare, riskMetric) {
+            document.getElementById('dispatchTeamId').value = teamId;
+            document.getElementById('modalTitle').innerText = `Dispatch: ${teamName}`;
+            document.getElementById('modalSubtitle').innerText = `Secure Gateway Broadcast for Protocol: ${(protocolCode || '').split(':')[0]}`;
+            document.getElementById('modalTargetAsset').innerText = currentPayload ? currentPayload.bridge_name : "NH-44 Overpass";
+            document.getElementById('modalTargetTeamName').innerText = teamName;
+            document.getElementById('modalTargetBudget').innerText = budgetShare;
+            document.getElementById('modalTargetRisk').innerText = riskMetric;
+
+            document.getElementById('dispatchForm').reset();
+            document.getElementById('dispatchForm').classList.remove('hidden');
+            document.getElementById('dispatchSuccessState').classList.add('hidden');
+            document.getElementById('dispatchErrorState').classList.add('hidden');
+            document.getElementById('dispatchModal').classList.remove('hidden');
+        }
+
+        function closeDispatchModal() {
+            document.getElementById('dispatchModal').classList.add('hidden');
+        }
+
+        function retryDispatchForm() {
+            document.getElementById('dispatchErrorState').classList.add('hidden');
+            document.getElementById('dispatchForm').classList.remove('hidden');
+        }
+
+        function showToast(title, msg, type = 'info') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            document.getElementById('toastTitle').innerText = title;
+            document.getElementById('toastMsg').innerText = msg;
+            if (type === 'success') {
+                icon.className = 'w-8 h-8 rounded-full flex items-center justify-center text-sm bg-emerald-950 text-emerald-400';
+                icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+            } else if (type === 'error') {
+                icon.className = 'w-8 h-8 rounded-full flex items-center justify-center text-sm bg-rose-950 text-rose-400';
+                icon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            } else {
+                icon.className = 'w-8 h-8 rounded-full flex items-center justify-center text-sm bg-indigo-950 text-indigo-400';
+                icon.innerHTML = '<i class="fa-solid fa-info"></i>';
+            }
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4500);
+        }
+
+        async function submitDispatch(event) {
+            event.preventDefault();
+            const phone = document.getElementById('dispatchPhone').value.trim();
+            const email = document.getElementById('dispatchEmail').value.trim();
+            const teamName = document.getElementById('modalTargetTeamName').innerText;
+            const budget = document.getElementById('modalTargetBudget').innerText;
+            const risk = document.getElementById('modalTargetRisk').innerText;
+            const asset = document.getElementById('modalTargetAsset').innerText;
+            const teamId = document.getElementById('dispatchTeamId').value;
+
+            if (!email && !phone) {
+                showToast('Missing Recipients', 'Provide at least an email or phone number.', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('dispatchSubmitBtn');
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin mr-2"></i> Transmitting Directives...';
+            btn.disabled = true;
+
+            // Build payload matching app.py handle_dispatch_logic expectations
+            const payload = {
+                email: email || null,
+                phone: phone || null,
+                target_asset: asset,
+                taskName: teamName,
+                bridge_name: asset,
+                risk_level: risk,
+                category: risk.includes('CRITICAL') || risk.includes('ELEVATED') || parseFloat(risk) > 35 ? 'Urgent' : 'Routine',
+                budget: budget,
+                cost: budget,
+                team_id: teamId
+            };
+            lastDispatchPayload = payload;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/dispatch`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(data.message || `HTTP ${response.status}`);
+                }
+
+                // Update success UI with real backend flags
+                document.getElementById('successTeamName').innerText = teamName;
+                document.getElementById('successPhone').innerText = phone || '—';
+                document.getElementById('successEmail').innerText = email || '—';
+                document.getElementById('successEmailStatus').innerText = data.email_dispatched
+                    ? 'DELIVERED (SMTP)'
+                    : (email ? 'SKIPPED / FAILED (check SMTP credentials)' : 'Not requested');
+                document.getElementById('successEmailStatus').className = data.email_dispatched ? 'text-emerald-400' : 'text-amber-400';
+                document.getElementById('successSmsStatus').innerText = data.sms_dispatched
+                    ? 'DELIVERED (Twilio)'
+                    : (phone ? 'SKIPPED / FAILED (check Twilio credentials)' : 'Not requested');
+                document.getElementById('successSmsStatus').className = data.sms_dispatched ? 'text-emerald-400' : 'text-amber-400';
+                document.getElementById('successAuditHash').innerText = `#TEAM-DISP-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+
+                document.getElementById('dispatchForm').classList.add('hidden');
+                document.getElementById('dispatchErrorState').classList.add('hidden');
+                document.getElementById('dispatchSuccessState').classList.remove('hidden');
+
+                const parts = [];
+                if (data.email_dispatched) parts.push('Email');
+                if (data.sms_dispatched) parts.push('SMS');
+                showToast(
+                    'Dispatch Processed',
+                    parts.length ? `${parts.join(' + ')} sent successfully` : 'Backend received request (credentials may need configuration)',
+                    parts.length ? 'success' : 'info'
+                );
+            } catch (err) {
+                console.error('Dispatch error:', err);
+                document.getElementById('dispatchForm').classList.add('hidden');
+                document.getElementById('dispatchSuccessState').classList.add('hidden');
+                document.getElementById('dispatchErrorMessage').innerText =
+                    err.message || 'Unable to reach the command gateway. Ensure the Flask server is running and SMTP/Twilio env vars are set.';
+                document.getElementById('dispatchErrorState').classList.remove('hidden');
+                showToast('Transmission Failed', err.message || 'Network or server error', 'error');
+            } finally {
+                btn.innerHTML = originalHtml;
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

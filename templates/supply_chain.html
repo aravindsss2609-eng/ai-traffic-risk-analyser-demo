@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOV.SEC - Autonomous Supply Chain Matrix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #090a0f;
+            --bg-secondary: #12151c;
+            --bg-card: #161a23;
+            --border-color: #262c3d;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --accent-blue: #3b82f6;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-primary); color: var(--text-main); min-height: 100vh; padding-bottom: 60px; }
+        header {
+            background-color: var(--bg-secondary); border-bottom: 1px solid var(--border-color);
+            padding: 16px 32px; display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .badge-gov {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white;
+            padding: 6px 12px; font-weight: 700; font-size: 0.85rem; border-radius: 6px;
+        }
+        .nav-links { display: flex; gap: 24px; align-items: center; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+        .container { max-width: 1400px; margin: 32px auto; padding: 0 24px; }
+        .hero-banner {
+            background: linear-gradient(145deg, var(--bg-secondary), var(--bg-card));
+            border: 1px solid var(--border-color); border-radius: 16px; padding: 32px;
+            margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+        }
+        .hero-title h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; color: #fff; }
+        .hero-title p { color: var(--text-muted); font-size: 0.95rem; max-width: 800px; line-height: 1.5; }
+        .target-badge {
+            background: rgba(16, 185, 129, 0.1); border: 1px solid var(--accent-emerald);
+            padding: 12px 20px; border-radius: 10px; text-align: right;
+        }
+        .target-badge .label { font-size: 0.75rem; text-transform: uppercase; color: var(--accent-emerald); font-weight: 600; }
+        .target-badge .val { font-size: 1.05rem; font-weight: 700; color: #fff; margin-top: 2px; }
+        .status-bar {
+            display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;
+        }
+        .status-chip {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; color: var(--text-muted);
+        }
+        .status-chip strong { color: var(--text-main); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 28px; }
+        @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+        .card {
+            background-color: var(--bg-secondary); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 24px;
+        }
+        .card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);
+        }
+        .card-title { font-size: 1.15rem; font-weight: 600; color: #fff; }
+        .table-container { width: 100%; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+        th {
+            color: var(--text-muted); font-weight: 600; padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02);
+        }
+        td { padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); color: #f1f5f9; }
+        tr:hover td { background: rgba(255, 255, 255, 0.02); }
+        .status-pill {
+            padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; display: inline-block;
+        }
+        .status-ok {
+            background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .status-shortage {
+            background: rgba(244, 63, 94, 0.15); color: var(--accent-rose);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        .alert-box {
+            background: rgba(244, 63, 94, 0.1); border: 1px solid var(--accent-rose);
+            border-radius: 12px; padding: 16px 20px; margin-bottom: 16px;
+            display: flex; align-items: center; gap: 16px;
+        }
+        .alert-box svg { width: 28px; height: 28px; color: var(--accent-rose); flex-shrink: 0; }
+        .alert-text h4 { color: #fca5a5; font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+        .alert-text p { color: var(--text-muted); font-size: 0.85rem; }
+        .explanation-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 24px; margin-top: 28px;
+        }
+        .explanation-card h3 { font-size: 1.1rem; color: #fff; margin-bottom: 12px; }
+        .explanation-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 10px; }
+        .empty-state {
+            text-align: center; padding: 48px 24px; color: var(--text-muted);
+        }
+        .empty-state a { color: var(--accent-blue); }
+        .risk-bar-wrap { margin-top: 8px; }
+        .risk-bar {
+            height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;
+        }
+        .risk-bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo-area">
+        <span class="badge-gov">GOV.SEC</span>
+        <span style="font-weight: 600; font-size: 1.05rem;">Infrastructure Supply Chain Command</span>
+    </div>
+    <div class="nav-links">
+        <a href="/">Dashboard</a>
+        <a href="/supply_chain" class="active">Supply Chain</a>
+        <a href="/financial_ledger">Financial Ledger</a>
+        <a href="/resources">Resources & Repairs</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="hero-banner">
+        <div class="hero-title">
+            <h1>Material Logistics & Inventory Forecasting</h1>
+            <p>Real-time computational mapping correlating multi-variable structural stress telemetry with municipal warehouse assets, automated shortage triggers, and tactical repair deployment schedules. Values are driven exclusively by the latest model prediction.</p>
+        </div>
+        <div class="target-badge">
+            <div class="label">Target Infrastructure</div>
+            <div class="val" id="targetBridgeName">—</div>
+        </div>
+    </div>
+
+    <div class="status-bar" id="riskSummaryBar"></div>
+    <div id="shortageAlertContainer"></div>
+
+    <div class="grid-2">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Required Repair Material Quota</div>
+                <span style="font-size: 0.8rem; color: var(--accent-emerald); font-weight: 600;">Model-Scaled</span>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Repair Material Asset</th>
+                            <th style="text-align: right;">Required Quota</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requiredInventoryTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Municipal Warehouse Stock Ledger</div>
+                <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Depot Audit</span>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Warehouse Asset</th>
+                            <th>Available Stock</th>
+                            <th style="text-align: right;">Stock Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="warehouseStockTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="explanation-card">
+        <h3>Supply Chain & Material Allocation Methodology</h3>
+        <p><strong>Deterministic Quota Scaling (from app.py):</strong> Material quantities are computed from live model probabilities — polymer kits ≈ bridge_prob×0.8 + road_prob×0.4, riprap ≈ flood_prob×0.9, geotextile mats ≈ landslide_prob×1.5, asphalt ≈ road_prob×14.2, concrete ≈ bridge_prob×9.5, machinery ≈ ceil((bridge+road)/25).</p>
+        <p><strong>Inventory Cross-Referencing:</strong> Required field assets are validated against fixed municipal warehouse reserves. Any deficit triggers high-priority shortage flags so engineering squads receive guaranteed material authorization prior to dispatch.</p>
+    </div>
+</div>
+
+<script>
+/**
+ * Renders supply-chain data that originates from the Flask /predict endpoint
+ * (generate_supply_chain_logistics). No client-side static fallbacks — if the
+ * prediction payload is missing the page shows an empty state directing the
+ * user back to the dashboard.
+ */
+function formatName(key) {
+    return key.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
+
+function riskColor(pct) {
+    if (pct >= 60) return 'var(--accent-rose)';
+    if (pct >= 40) return 'var(--accent-amber)';
+    return 'var(--accent-emerald)';
+}
+
+function renderSupplyChain(data) {
+    if (!data || !data.supply_chain_logistics) {
+        document.getElementById('targetBridgeName').innerText = 'No prediction yet';
+        document.getElementById('requiredInventoryTable').innerHTML =
+            '<tr><td colspan="2" class="empty-state">Run a prediction on the <a href="/">Dashboard</a> first. Results are stored in session and drive this page.</td></tr>';
+        document.getElementById('warehouseStockTable').innerHTML = '';
+        document.getElementById('shortageAlertContainer').innerHTML = '';
+        document.getElementById('riskSummaryBar').innerHTML = '';
+        return;
+    }
+
+    const bridgeName = data.bridge_name || data.payload?.bridge_name || 'Unspecified Bridge';
+    document.getElementById('targetBridgeName').innerText = bridgeName;
+
+    // Live risk summary chips
+    const risks = data.risks || {};
+    const bar = document.getElementById('riskSummaryBar');
+    bar.innerHTML = '';
+    const labels = {
+        bridge_overload: 'Bridge',
+        road_deterioration: 'Road',
+        flood_impact: 'Flood',
+        landslide_risk: 'Landslide',
+        traffic_vulnerability: 'Traffic'
+    };
+    for (const [k, label] of Object.entries(labels)) {
+        const p = (risks[k] && typeof risks[k].probability === 'number') ? risks[k].probability : 0;
+        bar.innerHTML += `
+            <div class="status-chip">
+                <strong>${label}</strong> ${p.toFixed(1)}%
+                <div class="risk-bar-wrap"><div class="risk-bar"><div class="risk-bar-fill" style="width:${Math.min(100,p)}%;background:${riskColor(p)}"></div></div></div>
+            </div>`;
+    }
+
+    const supplyData = data.supply_chain_logistics;
+    const reqItems = supplyData.required_inventory || {};
+    const stockItems = supplyData.warehouse_stock || {};
+    const flags = supplyData.shortage_flags || [];
+
+    // Required inventory table
+    const reqTable = document.getElementById('requiredInventoryTable');
+    reqTable.innerHTML = '';
+    for (const [key, val] of Object.entries(reqItems)) {
+        reqTable.innerHTML += `<tr>
+            <td>${formatName(key)}</td>
+            <td style="text-align:right;font-weight:600;color:#fff;">${val}</td>
+        </tr>`;
+    }
+
+    // Warehouse stock + status
+    const stockTable = document.getElementById('warehouseStockTable');
+    stockTable.innerHTML = '';
+    for (const [key, stockVal] of Object.entries(stockItems)) {
+        const reqVal = reqItems[key] ?? 0;
+        const isShort = reqVal > stockVal;
+        const statusHtml = isShort
+            ? `<span class="status-pill status-shortage">CRITICAL SHORTAGE</span>`
+            : `<span class="status-pill status-ok">SUFFICIENT STOCK</span>`;
+        stockTable.innerHTML += `<tr>
+            <td>${formatName(key)}</td>
+            <td>${stockVal}</td>
+            <td style="text-align:right;">${statusHtml}</td>
+        </tr>`;
+    }
+
+    // Shortage alerts
+    const alertContainer = document.getElementById('shortageAlertContainer');
+    alertContainer.innerHTML = '';
+    flags.forEach(flag => {
+        alertContainer.innerHTML += `
+            <div class="alert-box">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                <div class="alert-text"><h4>Inventory Shortage Alert</h4><p>${flag}</p></div>
+            </div>`;
+    });
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        const resp = await fetch('/api/latest_prediction');
+        if (resp.ok) {
+            const json = await resp.json();
+            renderSupplyChain(json);
+            // cache for offline fallback
+            try { localStorage.setItem('govsec_last_prediction', JSON.stringify(json)); } catch(e){/* ignore */}
+            return;
+        }
+    } catch (err) {
+        console.warn('Could not fetch latest prediction:', err);
+    }
+
+    // fallback to localStorage when server endpoint not available
+    const raw = localStorage.getItem('govsec_last_prediction');
+    if (raw) {
+        try {
+            renderSupplyChain(JSON.parse(raw));
+            return;
+        } catch (e) {
+            console.error('Failed to parse govsec_last_prediction', e);
+        }
+    }
+    renderSupplyChain(null);
+});
+</script>
+</body>
+</html>
