@@ -1,4 +1,5 @@
 import os
+import json
 import joblib
 import numpy as np
 import smtplib
@@ -12,8 +13,11 @@ import train_model
 app = Flask(__name__)
 CORS(app)  # Enable CORS for all routes and origins
 
-scaler_path = 'models/scaler.pkl'
-models_path = 'models/models.pkl'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_DIR = os.path.join(BASE_DIR, 'models')
+scaler_path = os.path.join(MODEL_DIR, 'scaler.pkl')
+models_path = os.path.join(MODEL_DIR, 'models.pkl')
+last_prediction_path = os.path.join(MODEL_DIR, 'last_prediction.json')
 
 scaler = None
 models = None
@@ -31,9 +35,14 @@ TWILIO_ACCOUNT_SID = os.environ.get('TWILIO_ACCOUNT_SID', '')
 TWILIO_AUTH_TOKEN = os.environ.get('TWILIO_AUTH_TOKEN', '')
 TWILIO_PHONE_NUMBER = os.environ.get('TWILIO_PHONE_NUMBER', '')
 
+def ensure_model_directory():
+    os.makedirs(MODEL_DIR, exist_ok=True)
+
+
 def load_or_train_models():
     """Loads pre-trained AI models and scalers, or trains the pipeline if missing."""
     global scaler, models
+    ensure_model_directory()
     if not (os.path.exists(scaler_path) and os.path.exists(models_path)):
         print("[INFO] Model checkpoints not found. Running training pipeline...")
         scaler, models = train_model.train_and_save()
@@ -54,8 +63,33 @@ def start_model_loader():
         model_loading_thread = threading.Thread(target=load_or_train_models, daemon=True)
         model_loading_thread.start()
 
+
+def load_last_prediction_from_disk():
+    global last_prediction
+    if last_prediction is not None:
+        return
+    if os.path.exists(last_prediction_path):
+        try:
+            with open(last_prediction_path, 'r', encoding='utf-8') as f:
+                last_prediction = json.load(f)
+                print('[INFO] Loaded cached last prediction from disk.')
+        except Exception as e:
+            print(f'[WARNING] Unable to load last_prediction from disk: {e}')
+
+
+def save_last_prediction_to_disk(payload):
+    ensure_model_directory()
+    try:
+        with open(last_prediction_path, 'w', encoding='utf-8') as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+        print('[INFO] Persisted last prediction to disk.')
+    except Exception as e:
+        print(f'[WARNING] Failed to persist last prediction: {e}')
+
+
 # Start model loading in the background only when model artifacts already exist.
 start_model_loader()
+load_last_prediction_from_disk()
 
 # NOTE: Do not run `load_or_train_models()` at import time on platforms
 # like Render — it may trigger long training or file I/O that prevents
@@ -425,6 +459,7 @@ def handle_prediction_logic():
 
     # Persist last prediction on server so other pages can fetch it
     last_prediction = payload_out
+    save_last_prediction_to_disk(payload_out)
 
     return jsonify(payload_out)
 
@@ -433,7 +468,9 @@ def handle_prediction_logic():
 def latest_prediction():
     global last_prediction
     if last_prediction is None:
-        return jsonify({"status": "empty", "message": "no prediction available"}), 204
+        load_last_prediction_from_disk()
+    if last_prediction is None:
+        return jsonify({"status": "empty", "message": "no prediction available"})
     return jsonify(last_prediction)
 
 @app.route('/predict', methods=['POST'])

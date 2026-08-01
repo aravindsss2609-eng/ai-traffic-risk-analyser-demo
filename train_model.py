@@ -13,6 +13,11 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_DIR = os.path.join(BASE_DIR, 'models')
+scaler_path = os.path.join(MODEL_DIR, 'scaler.pkl')
+models_path = os.path.join(MODEL_DIR, 'models.pkl')
+
 
 def generate_dataset(n_samples=60000):
     """Generate structured 21-feature telemetry with highly separable risk labels."""
@@ -211,9 +216,9 @@ def train_and_save():
     else:
         print("[WARN] Mean accuracy still below 97%. Check label separability or increase n_estimators.")
 
-    os.makedirs('models', exist_ok=True)
-    joblib.dump(scaler, 'models/scaler.pkl')
-    joblib.dump(models, 'models/models.pkl')
+    os.makedirs(os.path.join(BASE_DIR, 'models'), exist_ok=True)
+    joblib.dump(scaler, scaler_path)
+    joblib.dump(models, models_path)
     print("[SUCCESS] Stabilized models and scaler successfully saved to /models/")
     return scaler, models
 

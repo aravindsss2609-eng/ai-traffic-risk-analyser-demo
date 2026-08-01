@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: ai-traffic-system
+    env: python
+    plan: free
+    buildCommand: "python train_model.py"
+    startCommand: "gunicorn app:app --bind 0.0.0.0:$PORT"
