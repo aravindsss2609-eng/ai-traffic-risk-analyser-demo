@@ -8,10 +8,10 @@ import os
 import joblib
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import accuracy_score, classification_report
+from sklearn.metrics import accuracy_score
 
 
 def generate_dataset(n_samples=60000):
@@ -150,8 +150,8 @@ def generate_dataset(n_samples=60000):
 
 
 def train_and_save():
-    print("[INFO] Generating optimized 21-feature structured dataset (60,000 samples)...")
-    df = generate_dataset(n_samples=60000)
+    print("[INFO] Generating optimized 21-feature structured dataset (120,000 samples)...")
+    df = generate_dataset(n_samples=120000)
 
     feature_columns = [
         'traffic_density', 'rainfall_mm', 'bridge_age_years', 'road_material_quality',
@@ -177,19 +177,21 @@ def train_and_save():
     X_train_scaled = scaler.fit_transform(X_train)
     X_test_scaled = scaler.transform(X_test)
 
-    print("[INFO] Training Gradient Boosting ensembles (target accuracy > 97%)...")
+    print("[INFO] Training faster histogram-based classifiers (target accuracy > 97%)...")
     models = {}
     test_scores = []
 
     for col in target_columns:
-        clf = GradientBoostingClassifier(
-            n_estimators=180,
-            max_depth=6,
-            learning_rate=0.07,
-            subsample=0.85,
-            min_samples_leaf=4,
-            min_samples_split=8,
-            max_features='sqrt',
+        clf = HistGradientBoostingClassifier(
+            max_iter=220,
+            learning_rate=0.05,
+            max_depth=8,
+            max_leaf_nodes=40,
+            min_samples_leaf=20,
+            l2_regularization=0.1,
+            early_stopping=True,
+            validation_fraction=0.15,
+            n_iter_no_change=15,
             random_state=42,
         )
         clf.fit(X_train_scaled, y_train[col])

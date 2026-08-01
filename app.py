@@ -1,8 +1,8 @@
 import os
 import joblib
 import numpy as np
-import pandas as pd
 import smtplib
+import threading
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from flask import Flask, render_template, request, jsonify
@@ -18,6 +18,8 @@ models_path = 'models/models.pkl'
 scaler = None
 models = None
 last_prediction = None
+model_loading_thread = None
+model_ready_event = threading.Event()
 
 # Configuration for Real-Time Notifications
 SMTP_SERVER = os.environ.get('SMTP_SERVER', 'smtp.gmail.com')
@@ -30,15 +32,30 @@ TWILIO_AUTH_TOKEN = os.environ.get('TWILIO_AUTH_TOKEN', '')
 TWILIO_PHONE_NUMBER = os.environ.get('TWILIO_PHONE_NUMBER', '')
 
 def load_or_train_models():
-    """Loads pre-trained AI models and scalers, or triggers training pipeline if missing."""
+    """Loads pre-trained AI models and scalers, or trains the pipeline if missing."""
     global scaler, models
     if not (os.path.exists(scaler_path) and os.path.exists(models_path)):
         print("[INFO] Model checkpoints not found. Running training pipeline...")
-        train_model.train_and_save()
-    
-    scaler = joblib.load(scaler_path)
-    models = joblib.load(models_path)
+        scaler, models = train_model.train_and_save()
+    else:
+        scaler = joblib.load(scaler_path)
+        models = joblib.load(models_path)
     print("[INFO] AI Infrastructure models and scaler loaded successfully.")
+    model_ready_event.set()
+
+
+def start_model_loader():
+    global model_loading_thread
+    if model_ready_event.is_set():
+        return
+    if not (os.path.exists(scaler_path) and os.path.exists(models_path)):
+        return
+    if model_loading_thread is None or not model_loading_thread.is_alive():
+        model_loading_thread = threading.Thread(target=load_or_train_models, daemon=True)
+        model_loading_thread.start()
+
+# Start model loading in the background only when model artifacts already exist.
+start_model_loader()
 
 # NOTE: Do not run `load_or_train_models()` at import time on platforms
 # like Render — it may trigger long training or file I/O that prevents
@@ -343,8 +360,13 @@ def emergency():
 def handle_prediction_logic():
     global scaler, models
     global last_prediction
+    start_model_loader()
+
     if scaler is None or models is None:
-        load_or_train_models()
+        if os.path.exists(scaler_path) and os.path.exists(models_path):
+            model_ready_event.wait(timeout=30)
+        if scaler is None or models is None:
+            load_or_train_models()
 
     data = request.get_json() or {}
     
