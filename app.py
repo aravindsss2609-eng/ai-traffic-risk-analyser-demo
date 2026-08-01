@@ -40,7 +40,10 @@ def load_or_train_models():
     models = joblib.load(models_path)
     print("[INFO] AI Infrastructure models and scaler loaded successfully.")
 
-load_or_train_models()
+# NOTE: Do not run `load_or_train_models()` at import time on platforms
+# like Render — it may trigger long training or file I/O that prevents
+# the webserver from binding to the port. Models are loaded lazily inside
+# `handle_prediction_logic()` when a prediction request arrives.
 
 def send_realtime_email(recipient_email, task_name, category, cost):
     """Sends a real-time email dispatch notification using SMTP."""
